@@ -30,9 +30,9 @@
   opacity: 0.6;
 }
 
-.fsquery-path-link {
-  color: var(--text-muted) !important;
-  text-decoration: none !important;
+.fsquery-container .fsquery-path-link {
+  color: var(--text-muted);
+  text-decoration: none;
   font-size: 11px;
   font-family: var(--font-monospace);
   white-space: nowrap;
@@ -41,9 +41,9 @@
   cursor: pointer;
 }
 
-.fsquery-path-link:hover {
-  color: var(--text-accent) !important;
-  text-decoration: underline !important;
+.fsquery-container .fsquery-path-link:hover {
+  color: var(--text-accent);
+  text-decoration: underline;
 }
 
 .fsquery-meta {
@@ -64,12 +64,16 @@
   overflow-y: auto;
 }
 
-.fsquery-list {
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
+.fsquery-container .fsquery-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
+/* !important needed here: Obsidian's own reading-view CSS sets `display: flex`
+   plus margin/padding on every rendered <li>, which otherwise wins over a
+   two-class selector and pushes .fsquery-children beside the row instead of
+   stacking it below. */
 .fsquery-item {
   display: block !important;
   margin: 0 !important;
@@ -88,20 +92,20 @@
   padding: 5px 12px;
 }
 
-.fsquery-link {
+.fsquery-container .fsquery-link {
   display: flex;
   align-items: center;
   gap: 6px;
-  text-decoration: none !important;
-  color: var(--text-normal) !important;
+  text-decoration: none;
+  color: var(--text-normal);
   flex: 1;
   min-width: 0;
   cursor: pointer;
 }
 
-.fsquery-link:hover .fsquery-name {
-  color: var(--text-accent) !important;
-  text-decoration: underline !important;
+.fsquery-container .fsquery-link:hover .fsquery-name {
+  color: var(--text-accent);
+  text-decoration: underline;
 }
 
 .fsquery-icon {

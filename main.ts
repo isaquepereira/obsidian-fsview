@@ -19,7 +19,16 @@ import * as nodePath from "path";
 import * as os from "os";
 
 // Electron shell for opening Finder
-const { shell } = (window as any).require("electron");
+interface ElectronShell {
+  openPath(path: string): Promise<string>;
+  showItemInFolder(fullPath: string): void;
+}
+
+interface ElectronRequire {
+  require(id: "electron"): { shell: ElectronShell };
+}
+
+const { shell } = (window as unknown as ElectronRequire).require("electron");
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -334,7 +343,7 @@ export default class FsQueryPlugin extends Plugin {
     });
     pathLink.addEventListener("click", (e) => {
       e.preventDefault();
-      shell.openPath(options.path);
+      void shell.openPath(options.path);
     });
 
     const meta = header.createDiv({ cls: "fsquery-meta" });
@@ -422,7 +431,7 @@ export default class FsQueryPlugin extends Plugin {
         e.preventDefault();
         if (entry.isDir) {
           // Opens the folder in Finder
-          shell.openPath(entry.fullPath);
+          void shell.openPath(entry.fullPath);
         } else {
           // Reveals the file in Finder (highlights it)
           shell.showItemInFolder(entry.fullPath);
@@ -507,9 +516,7 @@ export default class FsQueryPlugin extends Plugin {
       const isDir = stat.isDirectory();
       const name = nodePath.basename(expandedPath) || expandedPath;
 
-      const mention = document.createElement("span");
-      mention.className = "fsquery-mention";
-      mention.setAttribute("title", expandedPath);
+      const mention = createSpan({ cls: "fsquery-mention", attr: { title: expandedPath } });
       mention.createSpan({
         cls: "fsquery-mention-icon",
         text: isDir ? "📁" : getFileIcon(name),
@@ -519,7 +526,7 @@ export default class FsQueryPlugin extends Plugin {
       mention.addEventListener("click", (e) => {
         e.preventDefault();
         if (isDir) {
-          shell.openPath(expandedPath);
+          void shell.openPath(expandedPath);
         } else {
           shell.showItemInFolder(expandedPath);
         }
@@ -532,7 +539,8 @@ export default class FsQueryPlugin extends Plugin {
   // ─── Settings ────────────────────────────────────────────────────────────────
 
   async loadSettings() {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const saved = (await this.loadData()) as Partial<FsQuerySettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, saved);
   }
 
   async saveSettings() {
@@ -577,9 +585,7 @@ class FsMentionWidget extends WidgetType {
   }
 
   toDOM() {
-    const mention = document.createElement("span");
-    mention.className = "fsquery-mention";
-    mention.setAttribute("title", this.expandedPath);
+    const mention = createSpan({ cls: "fsquery-mention", attr: { title: this.expandedPath } });
     mention.createSpan({
       cls: "fsquery-mention-icon",
       text: this.isDir ? "📁" : getFileIcon(this.name),
@@ -588,7 +594,7 @@ class FsMentionWidget extends WidgetType {
     mention.addEventListener("click", (e) => {
       e.preventDefault();
       if (this.isDir) {
-        shell.openPath(this.expandedPath);
+        void shell.openPath(this.expandedPath);
       } else {
         shell.showItemInFolder(this.expandedPath);
       }
