@@ -28,6 +28,26 @@ sort: name
 
 Folders are loaded **lazily** — only scanned when you expand them. Pointing at large directories like `~/` is safe and instant.
 
+`path` can also point directly at a single **file**, in which case fsview renders just that file instead of a listing:
+
+````markdown
+```fsview
+path: ~/Documents/Projeto/file.extension
+```
+````
+
+---
+
+## Inline mentions
+
+Any path written as inline code that starts with `~/` or `/` and actually exists on disk is turned into a clickable mention — no code block needed:
+
+```markdown
+See `~/Documents/Projeto/file.extension` for details.
+```
+
+Clicking it opens the folder (or reveals the file) in Finder, same as the code block. Paths that don't exist are left as plain inline code.
+
 ---
 
 ## Installation
@@ -61,16 +81,16 @@ All options are `key: value` pairs inside the code block, one per line.
 
 | Key         | Values                                        | Default  | Description                                                                   |
 |-------------|-----------------------------------------------|----------|-------------------------------------------------------------------------------|
-| `path`      | Any absolute or `~/…` path                    | —        | **Required.** The directory to scan.                                          |
-| `type`      | `all` · `files` · `folders`                   | `all`    | Show all entries, only files, or only folders.                                |
+| `path`      | Any absolute or `~/…` path                    | —        | **Required.** The directory to scan, or a single file to display.             |
+| `type`      | `all` · `files` · `folders`                   | `all`    | Which entries count as leaves — folders stay visible either way so you can navigate into them. `folders` hides all files; `files` shows both. |
 | `recursive` | `true` · `false`                              | `false`  | Allow expanding subfolders.                                                   |
 | `depth`     | Integer                                       | `0` / ∞  | Maximum expandable depth. Overrides `recursive`.                              |
 | `sort`      | `name` · `modified` · `created` · `size`      | `name`   | Sort field. Applied per level — siblings are sorted independently.            |
 | `order`     | `asc` · `desc`                                | `asc`    | Sort direction.                                                               |
-| `ext`       | `.pdf, .fig, .sketch`                         | —        | Filter by extension (comma-separated). Ignored for folders.                  |
-| `pattern`   | Any regex string                              | —        | Filter entries by filename. Case-insensitive.                                 |
-| `collapsed` | `true` · `false`                              | `false`  | Start with all folders collapsed.                                             |
-| `limit`     | Integer                                       | `500`    | Maximum number of nodes to render.                                            |
+| `ext`       | `.pdf, .fig, .sketch`                         | —        | Filter files by extension (comma-separated). Folders are exempt so you can browse into them. |
+| `pattern`   | Any regex string                              | —        | Filter files by filename, case-insensitive. Folders are exempt so you can browse into them. |
+| `collapsed` | `true` · `false`                              | Global setting (`true`) | Start folders collapsed (lazy) instead of pre-expanded.        |
+| `limit`     | Integer                                       | `500`    | Maximum entries shown per expanded folder.                                    |
 | `hidden`    | `true` · `false`                              | `false`  | Include hidden files/folders (those starting with `.`).                       |
 
 ---
@@ -160,14 +180,14 @@ Go to **Settings → fsview** to configure defaults for all blocks:
 |----------------------|--------------------------------------------------------------|
 | Recursive by default | Allow expanding subfolders unless overridden per block       |
 | Show hidden files    | Include dotfiles globally                                    |
-| Max results          | Global node cap per query (overridable with `limit`)         |
-| Start collapsed      | Render all folders collapsed by default                      |
+| Max results          | Default cap on entries per expanded folder (overridable with `limit`) |
+| Start collapsed      | Render all folders collapsed by default unless overridden per block  |
 
 ---
 
 ## Notes
 
-- `birthtime` (creation date) may fall back to `mtime` on some file systems that don't store it.
+- `sort: created` uses `birthtime`, falling back to `mtime` on file systems that don't track creation time.
 - Results are read at render time. Switch notes and return to refresh.
 - Symlinks are stat'd but not recursed into.
 - Paths with spaces and special characters (including iCloud paths) are fully supported.

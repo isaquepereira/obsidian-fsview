@@ -1,0 +1,198 @@
+.fsquery-container {
+  font-family: var(--font-interface);
+  font-size: var(--font-small);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.fsquery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  gap: 8px;
+}
+
+.fsquery-path {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.fsquery-path-icon {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.fsquery-path-link {
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+  font-size: 11px;
+  font-family: var(--font-monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.fsquery-path-link:hover {
+  color: var(--text-accent) !important;
+  text-decoration: underline !important;
+}
+
+.fsquery-meta {
+  flex-shrink: 0;
+}
+
+.fsquery-count {
+  font-size: 11px;
+  color: var(--text-faint);
+  background: var(--background-modifier-border);
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.fsquery-body {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.fsquery-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.fsquery-item {
+  border-bottom: 1px solid var(--background-modifier-border-hover);
+  transition: background 0.1s ease;
+}
+
+.fsquery-item:last-child {
+  border-bottom: none;
+}
+
+.fsquery-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.fsquery-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+}
+
+.fsquery-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none !important;
+  color: var(--text-normal) !important;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.fsquery-link:hover .fsquery-name {
+  color: var(--text-accent) !important;
+  text-decoration: underline !important;
+}
+
+.fsquery-icon {
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.fsquery-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-small);
+}
+
+.fsquery-item--dir .fsquery-name {
+  font-weight: 500;
+}
+
+.fsquery-toggle {
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-faint);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fsquery-toggle--spacer {
+  cursor: default;
+}
+
+.fsquery-children {
+  padding-left: 20px;
+}
+
+.fsquery-size {
+  font-size: 10px;
+  color: var(--text-faint);
+  font-family: var(--font-monospace);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.fsquery-mention {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px 1px 4px;
+  border-radius: 4px;
+  background: var(--background-modifier-hover);
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fsquery-mention:hover {
+  background: var(--background-modifier-border);
+  text-decoration: underline;
+}
+
+.fsquery-mention-icon {
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.fsquery-error {
+  padding: 12px;
+  color: var(--text-error);
+  background: var(--background-modifier-error);
+  border-radius: 6px;
+  font-size: var(--font-small);
+}
+
+.fsquery-empty {
+  padding: 16px 12px;
+  color: var(--text-faint);
+  text-align: center;
+  font-style: italic;
+}
+
+.fsquery-truncated {
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--text-faint);
+  background: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+  text-align: center;
+}
