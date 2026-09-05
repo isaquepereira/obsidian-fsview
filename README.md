@@ -46,7 +46,7 @@ Any path written as inline code that starts with `~/` or `/` and actually exists
 See `~/Documents/Projeto/file.extension` for details.
 ```
 
-Clicking it opens the folder (or reveals the file) in Finder, same as the code block. Paths that don't exist are left as plain inline code.
+Clicking it opens the folder (or reveals the file) in Finder, same as the code block. Paths that don't exist are left as plain inline code. Works in both Reading View and Live Preview — move your cursor into it to edit the raw path.
 
 ---
 
