@@ -318,7 +318,7 @@ export default class FsQueryPlugin extends Plugin {
     const header = container.createDiv({ cls: "fsquery-header" });
 
     const pathSpan = header.createDiv({ cls: "fsquery-path" });
-    pathSpan.createSpan({ cls: "fsquery-path-icon", text: "󰉋 " });
+    pathSpan.createSpan({ cls: "fsquery-path-icon", text: "📁 " });
     const pathLink = pathSpan.createEl("a", {
       cls: "fsquery-path-link",
       text: options.path,

@@ -71,6 +71,9 @@
 }
 
 .fsquery-item {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
   border-bottom: 1px solid var(--background-modifier-border-hover);
   transition: background 0.1s ease;
 }
