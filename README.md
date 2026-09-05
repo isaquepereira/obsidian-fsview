@@ -87,6 +87,7 @@ All options are `key: value` pairs inside the code block, one per line.
 | `depth`     | Integer                                       | `0` / ∞  | Maximum expandable depth. Overrides `recursive`.                              |
 | `sort`      | `name` · `modified` · `created` · `size`      | `name`   | Sort field. Applied per level — siblings are sorted independently.            |
 | `order`     | `asc` · `desc`                                | `asc`    | Sort direction.                                                               |
+| `group`     | `true` · `false`                              | Global setting (`true`) | Keep folders together above files, regardless of `sort`.       |
 | `ext`       | `.pdf, .fig, .sketch`                         | —        | Filter files by extension (comma-separated). Folders are exempt so you can browse into them. |
 | `pattern`   | Any regex string                              | —        | Filter files by filename, case-insensitive. Folders are exempt so you can browse into them. |
 | `collapsed` | `true` · `false`                              | Global setting (`true`) | Start folders collapsed (lazy) instead of pre-expanded.        |
@@ -165,7 +166,7 @@ order: desc
 
 ## Tree behavior
 
-- Folders always appear **before files** when sorting by name.
+- Folders always appear **before files**, for every sort field — turn it off per block with `group: false`.
 - Sorting is applied **per level** — siblings within the same parent are sorted independently.
 - Folders are **lazily loaded**: a directory is only scanned the first time you expand it. Re-expanding is instant (result is cached in the DOM).
 - Expand/collapse state is in-memory per render. Switching notes and returning resets to the default state.
@@ -182,6 +183,7 @@ Go to **Settings → fsview** to configure defaults for all blocks:
 | Show hidden files    | Include dotfiles globally                                    |
 | Max results          | Default cap on entries per expanded folder (overridable with `limit`) |
 | Start collapsed      | Render all folders collapsed by default unless overridden per block  |
+| Group folders before files | Keep folders above files regardless of sort field, unless overridden per block |
 
 ---
 

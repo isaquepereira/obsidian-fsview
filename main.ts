@@ -28,6 +28,7 @@ interface FsQuerySettings {
   showHidden: boolean;
   maxResults: number;
   startCollapsed: boolean;
+  groupByType: boolean;
 }
 
 const DEFAULT_SETTINGS: FsQuerySettings = {
@@ -35,6 +36,7 @@ const DEFAULT_SETTINGS: FsQuerySettings = {
   showHidden: false,
   maxResults: 500,
   startCollapsed: true,
+  groupByType: true,
 };
 
 interface QueryOptions {
@@ -48,6 +50,7 @@ interface QueryOptions {
   maxResults: number;
   showHidden: boolean;
   collapsed: boolean;
+  group: boolean;
   sort: "name" | "modified" | "created" | "size";
   order: "asc" | "desc";
 }
@@ -141,8 +144,9 @@ function scanLevel(
 
 function sortEntries(entries: ScanEntry[], options: QueryOptions): ScanEntry[] {
   return [...entries].sort((a, b) => {
-    // Folders always sort before files by name, independent of asc/desc.
-    if (options.sort === "name" && a.isDir !== b.isDir) {
+    // Folders group before files regardless of sort field or asc/desc,
+    // unless the user turned grouping off.
+    if (options.group && a.isDir !== b.isDir) {
       return a.isDir ? -1 : 1;
     }
 
@@ -275,6 +279,10 @@ export default class FsQueryPlugin extends Plugin {
       ? raw.collapsed.toLowerCase() === "true"
       : this.settings.startCollapsed;
 
+    const group = raw.group
+      ? raw.group.toLowerCase() === "true"
+      : this.settings.groupByType;
+
     return {
       path: expandedPath,
       isFile,
@@ -286,6 +294,7 @@ export default class FsQueryPlugin extends Plugin {
       maxResults,
       showHidden,
       collapsed,
+      group,
       sort,
       order,
     };
@@ -737,6 +746,18 @@ class FsQuerySettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.startCollapsed)
           .onChange(async (v) => {
             this.plugin.settings.startCollapsed = v;
+            await this.plugin.saveSettings();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName("Group folders before files")
+      .setDesc("Keep folders together above files regardless of sort field, unless overridden per block.")
+      .addToggle((t) =>
+        t
+          .setValue(this.plugin.settings.groupByType)
+          .onChange(async (v) => {
+            this.plugin.settings.groupByType = v;
             await this.plugin.saveSettings();
           })
       );
