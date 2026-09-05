@@ -1,4 +1,4 @@
-# fsview
+# File System View
 
 An interactive, collapsible file system tree inside any Obsidian note.
 

@@ -1,7 +1,7 @@
 {
   "id": "fsview",
   "name": "File System View",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "minAppVersion": "1.4.0",
   "description": "Browse and query your local file system as an interactive, collapsible tree inside any note.",
   "author": "Isaque",
